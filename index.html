@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Happy Birthday Saima Appi</title>
+<style>
+body{margin:0;background:#ffd6e7;font-family:Arial;text-align:center;overflow:hidden}
+.page{display:none;min-height:100vh;padding:30px;box-sizing:border-box}
+.active{display:flex;flex-direction:column;justify-content:center;align-items:center}
+button{padding:12px 25px;border:none;border-radius:25px;background:#ff5fa2;color:#fff;font-size:18px}
+.envelope{width:220px;height:140px;background:#fff;position:relative;cursor:pointer}
+.envelope:before{content:'';position:absolute;border-left:110px solid transparent;border-right:110px solid transparent;border-top:70px solid #ff9fc8;top:0;left:0}
+.msg{max-width:700px;line-height:1.8;color:#7a2150}
+.heart{position:fixed;bottom:-50px;animation:float 8s linear infinite}
+@keyframes float{to{transform:translateY(-120vh)}}
+</style></head><body>
+<div id='p1' class='page active'><h1>🌸 Welcome Saima Appi 🌸</h1><button onclick='nextPage(2)'>Next ➜</button></div>
+<div id='p2' class='page'><div class='msg'><p>Main dua karta hoon ki tumhari har khwahish poori ho, tum hamesha khush raho aur tumhari smile kabhi kam na ho.</p><p>Sach kahun to tum sirf meri badi behen nahi ho, meri guide, meri supporter aur meri sabse achhi dost bhi ho. Jab bhi mujhe kisi cheez ki zarurat hoti hai, tum hamesha mere saath khadi rehti ho.</p></div><button onclick='nextPage(3)'>Next ➜</button></div>
+<div id='p3' class='page'><h2>💌 Touch The Envelope</h2><div class='envelope' onclick='openEnvelope()'></div></div>
+<div id='p4' class='page'><div id='celeb' style='display:none'><h1>🎉 Happy Birthday Saima Appi 🎉</h1><div style='font-size:90px'>🎂</div><h2>❤️ Celebration Time ❤️</h2><button onclick='nextPage(5)'>Next ➜</button></div></div>
+<div id='p5' class='page'><h1>💖 Thank You 💖</h1></div>
+<script>
+function nextPage(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');}
+function openEnvelope(){nextPage(4);document.getElementById('celeb').style.display='block';for(let i=0;i<40;i++){let d=document.createElement('div');d.className='heart';d.innerHTML=Math.random()>0.5?'💖':'🎈';d.style.left=Math.random()*100+'vw';d.style.fontSize=(20+Math.random()*30)+'px';d.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(d);}}
+</script></body></html>
